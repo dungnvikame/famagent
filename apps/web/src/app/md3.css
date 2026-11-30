@@ -59,8 +59,10 @@
   --md-sys-color-scrim: rgba(0, 0, 0, 0.32);
 
   /* ---------- M3 Typography ---------- */
-  --md-sys-typescale-brand: var(--font-display), "Plus Jakarta Sans", "Be Vietnam Pro", system-ui, sans-serif;
-  --md-sys-typescale-plain: var(--font-sans), "Roboto", "Be Vietnam Pro", system-ui, sans-serif;
+  --font-display: "Be Vietnam Pro";
+  --font-sans: "Be Vietnam Pro";
+  --md-sys-typescale-brand: "Be Vietnam Pro", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --md-sys-typescale-plain: "Be Vietnam Pro", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 
   /* ---------- M3 Shape Scale ---------- */
   --md-sys-shape-xs: 4px;
