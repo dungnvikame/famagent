@@ -1,15 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AccountNav } from "@/components/account-nav";
-import { Plus_Jakarta_Sans } from "next/font/google";
+import { Plus_Jakarta_Sans, Roboto } from "next/font/google";
+import "./md3.css";
 import "./globals.css";
 import "./experience.css";
 import "./onboarding-agent.css";
-// Soft Aurora layer must load last (tokens + glass surfaces override component files).
-import "./aurora.css";
 import "./landing.css";
 import "./onboarding-wizard.css";
-// Signed-in shell (5 sections) — last so it can override the legacy agent layout.
 import "./app-shell.css";
 import "./money.css";
 import "./money-frameworks.css";
@@ -24,7 +22,9 @@ import "./family-page.css";
 import "./travel.css";
 
 // Self-hosted at build time by next/font (no runtime request to Google); Vietnamese subset included.
-const sans = Plus_Jakarta_Sans({ subsets: ["latin", "vietnamese"], weight: ["400", "500", "600", "700", "800"], variable: "--font-sans", display: "swap" });
+// Material Design 3 font pairing: Plus Jakarta Sans (brand/headlines) + Roboto (plain/body/labels).
+const display = Plus_Jakarta_Sans({ subsets: ["latin", "vietnamese"], weight: ["400", "500", "600", "700"], variable: "--font-display", display: "swap" });
+const sans = Roboto({ subsets: ["latin", "vietnamese"], weight: ["400", "500", "700"], variable: "--font-sans", display: "swap" });
 
 export const metadata: Metadata = {
   title: "FamAgent | Gia đình vận hành nhẹ nhàng hơn",
@@ -32,10 +32,10 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="vi" className={sans.variable}><body>
+  return <html lang="vi" className={`${display.variable} ${sans.variable}`}><body>
     <header className="site-header"><div className="container nav">
-      <Link href="/" className="brand"><span className="brand-icon">f.</span> FamAgent</Link>
-      {/* Public header (landing, onboarding, sign-in). Signed-in pages hide it and use the app shell. */}
+      <Link href="/" className="brand"><span className="brand-icon" aria-hidden="true">f.</span> FamAgent</Link>
+      {/* Public Top App Bar (landing, onboarding, sign-in). Signed-in pages hide it and use the M3 App Shell. */}
       <nav aria-label="Điều hướng chính"><AccountNav /><Link className="nav-cta" href="/onboarding">Bắt đầu miễn phí</Link></nav>
     </div></header>
     <main>{children}</main>

@@ -1,46 +1,260 @@
-/* Nợ tab additions and the "Tương lai & nên làm gì" card (phase 2). Muted text is #5d5878 (AA on white), targets 44px. */
+/* Debts ("Thêm khoản nợ cũ") & 3-Month Outlook ("Tương lai & nên làm gì") — Material Design 3 */
 
-/* Nợ: "＋ Thêm khoản nợ cũ" */
-.debt-add{display:grid;gap:10px}
-.debt-add-btn{min-height:44px;justify-self:start}
-.debt-add-note{margin:0;font-size:13px;line-height:1.45;color:var(--primary-ink);background:var(--mint);border-radius:12px;padding:10px 12px}
-.debt-add-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;align-items:start}
-.debt-add-form .wide{grid-column:1/-1}
-.debt-add-form .f{display:grid;gap:4px;min-width:0}
-.debt-add-form label{font-size:12px;font-weight:700;color:#5d5878}
-.debt-add-form label small{font-weight:500;font-size:12px}
-.debt-add-form .f>small{font-size:12px;color:#5d5878}
-.debt-add-form input{min-height:44px;width:100%;min-width:0;border:1px solid #b9b3d3;border-radius:10px;padding:0 12px;font:inherit;font-size:16px;background:#fff;color:var(--ink)}
-.debt-add-form input:focus-visible{outline:2px solid var(--primary-2);outline-offset:1px}
-.debt-add-form .form-error{margin:0;font-size:13px}
-.debt-add-form .acts{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
-.debt-add-form .acts .app-btn{min-height:44px}
+.debt-add {
+  display: grid;
+  gap: 12px;
+}
 
-/* Tháng: the 3-month outlook and what to do about it */
-.future .card-head{margin-bottom:2px}
-.future h3{margin:0}
-.future-sub{font-size:12px;font-weight:600;color:#5d5878}
-.future-hint,.future-empty{margin:0 0 10px;font-size:13px;color:#5d5878}
-.future-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;background:#fff;border:1px solid var(--line);border-radius:12px}
-.future-scroll:focus-visible{outline:2px solid var(--primary-2);outline-offset:2px}
-.future-table{width:100%;min-width:460px;border-collapse:collapse;font-size:14px}
-.future-table thead th{padding:8px;text-align:right;font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#5d5878}
-.future-table tbody th{position:sticky;left:0;z-index:1;min-width:132px;padding:10px 8px;text-align:left;font-weight:600;color:var(--ink);background:#fff;border-top:1px solid var(--line)}
-.future-table td{padding:10px 8px;text-align:right;font-variant-numeric:tabular-nums;border-top:1px solid var(--line)}
-.future-table .lump{display:block;font-size:13px}
-.future-table tr.left th,.future-table tr.left td{font-weight:800;background:#faf9ff}
-.future-table td.pos{color:var(--ok)}
-.future-table td.neg{color:var(--danger)}
-.future-todo-title{margin:16px 0 2px;font-size:15px}
-.future-tips{list-style:none;margin:0;padding:0}
-.future-tip{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:12px 0;border-top:1px solid var(--line)}
-.future-tip:first-child{border-top:0}
-.future-tip .ic{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800}
-.future-tip.warn .ic{background:var(--warn-bg);color:var(--warn)}
-.future-tip.ok .ic{background:var(--ok-bg);color:var(--ok)}
-.future-tip.info .ic{background:#ece8ff;color:var(--primary-ink)}
-.future-tip .txt{flex:1 1 240px;min-width:0}
-.future-tip .txt b{display:block;font-size:14px}
-.future-tip .txt small{display:block;margin-top:2px;font-size:13px;line-height:1.45;color:#5d5878}
-.future-act{flex:none;min-height:44px}
-@media(max-width:520px){.future-act{width:100%}.debt-add-form .acts .app-btn{flex:1 1 auto}}
+.debt-add-btn {
+  min-height: 44px;
+  justify-self: start;
+}
+
+.debt-add-note {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--md-sys-color-on-secondary-container);
+  background: var(--md-sys-color-secondary-container);
+  border-radius: var(--md-sys-shape-md);
+  padding: 12px 14px;
+}
+
+.debt-add-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  align-items: start;
+}
+
+.debt-add-form .wide {
+  grid-column: 1 / -1;
+}
+
+.debt-add-form .f {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.debt-add-form label {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.debt-add-form label small {
+  font-weight: 400;
+  font-size: 12px;
+}
+
+.debt-add-form .f > small {
+  font-size: 12px;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.debt-add-form input {
+  min-height: 48px;
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--md-sys-color-outline);
+  border-radius: var(--md-sys-shape-sm);
+  padding: 0 12px;
+  font: inherit;
+  font-size: 16px;
+  background: var(--md-sys-color-surface-container-lowest);
+  color: var(--md-sys-color-on-surface);
+}
+
+.debt-add-form input:focus {
+  outline: 0;
+  border-color: var(--md-sys-color-primary);
+  box-shadow: inset 0 0 0 1px var(--md-sys-color-primary);
+}
+
+.debt-add-form .form-error {
+  margin: 0;
+  font-size: 13px;
+}
+
+.debt-add-form .acts {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+
+.debt-add-form .acts .app-btn {
+  min-height: 44px;
+}
+
+/* Tháng: 3-month outlook */
+.future .card-head {
+  margin-bottom: 4px;
+}
+
+.future h3 {
+  margin: 0;
+}
+
+.future-sub {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.future-hint,
+.future-empty {
+  margin: 0 0 12px;
+  font-size: 13.5px;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.future-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  background: var(--md-sys-color-surface-container-lowest);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-md);
+}
+
+.future-table {
+  width: 100%;
+  min-width: 460px;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.future-table thead th {
+  padding: 10px 10px;
+  text-align: right;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--md-sys-color-on-surface-variant);
+  background: var(--md-sys-color-surface-container-low);
+}
+
+.future-table tbody th {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  min-width: 132px;
+  padding: 10px 10px;
+  text-align: left;
+  font-weight: 500;
+  color: var(--md-sys-color-on-surface);
+  background: var(--md-sys-color-surface-container-lowest);
+  border-top: 1px solid var(--md-sys-color-outline-variant);
+}
+
+.future-table td {
+  padding: 10px 10px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  border-top: 1px solid var(--md-sys-color-outline-variant);
+}
+
+.future-table .lump {
+  display: block;
+  font-size: 13px;
+}
+
+.future-table tr.left th,
+.future-table tr.left td {
+  font-weight: 700;
+  background: var(--md-sys-color-surface-container);
+}
+
+.future-table td.pos {
+  color: var(--md-sys-color-success);
+}
+
+.future-table td.neg {
+  color: var(--md-sys-color-error);
+}
+
+.future-todo-title {
+  margin: 18px 0 4px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.future-tips {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.future-tip {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 12px 0;
+  border-top: 1px solid var(--md-sys-color-outline-variant);
+}
+
+.future-tip:first-child {
+  border-top: 0;
+}
+
+.future-tip .ic {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--md-sys-shape-sm);
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.future-tip.warn .ic {
+  background: var(--md-sys-color-warning-container);
+  color: var(--md-sys-color-on-warning-container);
+}
+
+.future-tip.ok .ic {
+  background: var(--md-sys-color-success-container);
+  color: var(--md-sys-color-on-success-container);
+}
+
+.future-tip.info .ic {
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+}
+
+.future-tip .txt {
+  flex: 1 1 240px;
+  min-width: 0;
+}
+
+.future-tip .txt b {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.future-tip .txt small {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.future-act {
+  flex: none;
+  min-height: 40px;
+}
+
+@media (max-width: 520px) {
+  .future-act {
+    width: 100%;
+  }
+  .debt-add-form .acts .app-btn {
+    flex: 1 1 auto;
+  }
+}

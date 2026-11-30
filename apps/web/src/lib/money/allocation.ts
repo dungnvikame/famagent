@@ -7,7 +7,7 @@ import { SAVING_CATEGORIES, type AllocationBucket, type MoneyAllocation, type Mo
  */
 
 export const CUSTOM_NAME = "Cách chia của nhà mình";
-export const BUCKET_COLORS = ["#7a5cff", "#ff9f7a", "#3fb68b", "#f2c14e", "#5aa9e6", "#e06c9f", "#8d7b68", "#4bb3a8", "#b58cf2", "#f08a5d", "#6c8ebf", "#9bbf5a"];
+export const BUCKET_COLORS = ["#5d4bb7", "#d95d39", "#146c43", "#c27803", "#1a73e8", "#b3265e", "#6d5e4f", "#00796b", "#7c65d6", "#e06d53", "#4a6fa5", "#5c8d3e"];
 
 /** Every category a part can hold: active expense categories plus the saving ones. */
 export const allocatable = (categories: MoneyCategory[]) => [...categories.filter((item) => item.kind === "expense" && !item.archived).map((item) => item.name), ...SAVING_CATEGORIES.filter((name) => name !== "Rút tiết kiệm")];

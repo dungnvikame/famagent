@@ -8,8 +8,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: "Tài chính, mua sắm và chăm con của nhà mình ở một chỗ.",
     start_url: "/home",
     display: "standalone",
-    background_color: "#f7f6fb",
-    theme_color: "#5b4bb7",
+    background_color: "#fdfbff",
+    theme_color: "#5d4bb7",
     lang: "vi",
     icons: [{ src: "/icon.svg", sizes: "any", type: "image/svg+xml", purpose: "any" }],
   };

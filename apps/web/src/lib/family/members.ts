@@ -10,23 +10,23 @@ export type MemberRole = (typeof MEMBER_ROLES)[number];
 export type CoverTheme = (typeof COVER_THEMES)[number];
 
 export const ROLE_LABELS: Record<MemberRole, string> = { dad: "Bố", mom: "Mẹ", grandpa: "Ông", grandma: "Bà", caregiver: "Người chăm bé", other: "Người lớn" };
-/** Gradient + readable ink per colour (ink ≥ 4.5:1 on the light tint). */
+/** Material Design 3 tonal palette per member colour (ink ≥ 4.5:1 on the tonal container). */
 export const COLOR_STYLES: Record<AvatarColor, { grad: string; tint: string; ink: string; dot: string; label: string }> = {
-  sunset: { grad: "linear-gradient(135deg,#ffb45c,#ff7a59)", tint: "linear-gradient(160deg,#fff1dc,#ffe6d6)", ink: "#a3461a", dot: "#ff8f5a", label: "Hoàng hôn" },
-  peach: { grad: "linear-gradient(135deg,#ffc2a8,#f48c7f)", tint: "linear-gradient(160deg,#fff0ea,#ffe4dc)", ink: "#a13d33", dot: "#f49b8a", label: "Đào" },
-  lilac: { grad: "linear-gradient(135deg,#a58cff,#6a4fd8)", tint: "linear-gradient(160deg,#f0ebff,#e7e0ff)", ink: "#4a35a8", dot: "#8c72f2", label: "Tím" },
-  ocean: { grad: "linear-gradient(135deg,#5ab8ff,#2f6fd6)", tint: "linear-gradient(160deg,#e6f3ff,#dcecff)", ink: "#1f4f9e", dot: "#4a94ee", label: "Biển" },
-  mint: { grad: "linear-gradient(135deg,#4cc79a,#1f9a74)", tint: "linear-gradient(160deg,#dcf7ec,#e9fbf3)", ink: "#1a6b50", dot: "#34b487", label: "Bạc hà" },
-  rose: { grad: "linear-gradient(135deg,#ff8fb8,#e0457f)", tint: "linear-gradient(160deg,#ffe8f1,#ffdbe9)", ink: "#a02a5b", dot: "#f06a9c", label: "Hồng" },
-  sky: { grad: "linear-gradient(135deg,#7fd8e8,#3aa6c4)", tint: "linear-gradient(160deg,#e3f8fb,#d6f2f7)", ink: "#1d6275", dot: "#52bcd6", label: "Trời" },
-  ink: { grad: "linear-gradient(135deg,#6a5ae0,#3f3290)", tint: "linear-gradient(160deg,#ece8ff,#e2dcff)", ink: "#3f3290", dot: "#5b4bb7", label: "Mực" },
+  sunset: { grad: "#c45127", tint: "#ffdbd0", ink: "#7c2c10", dot: "#c45127", label: "Hoàng hôn" },
+  peach: { grad: "#b84a45", tint: "#ffdad7", ink: "#7b2623", dot: "#b84a45", label: "Đào" },
+  lilac: { grad: "#5d4bb7", tint: "#e6deff", ink: "#2e1f78", dot: "#5d4bb7", label: "Tím" },
+  ocean: { grad: "#1a68b8", tint: "#d4e6ff", ink: "#0f427a", dot: "#1a68b8", label: "Biển" },
+  mint: { grad: "#146c43", tint: "#ccf2dc", ink: "#0a472a", dot: "#146c43", label: "Bạc hà" },
+  rose: { grad: "#a83362", tint: "#ffd8e6", ink: "#6e183b", dot: "#a83362", label: "Hồng" },
+  sky: { grad: "#166b82", tint: "#cceef8", ink: "#0d4858", dot: "#166b82", label: "Trời" },
+  ink: { grad: "#483d8b", tint: "#e4e0f9", ink: "#261d5c", dot: "#483d8b", label: "Mực" },
 };
 export const COVER_STYLES: Record<CoverTheme, { label: string; background: string }> = {
-  aurora: { label: "Cực quang", background: "radial-gradient(70% 90% at 0% 0%,#ffe1cf 0%,transparent 60%),radial-gradient(60% 80% at 100% 0%,#e3dcff 0%,transparent 62%),radial-gradient(60% 70% at 70% 110%,#d4f5e8 0%,transparent 60%),#fffdfb" },
-  sunrise: { label: "Bình minh", background: "radial-gradient(80% 90% at 10% 0%,#ffd6a8 0%,transparent 60%),radial-gradient(60% 80% at 100% 20%,#ffc7d6 0%,transparent 62%),#fff8f2" },
-  garden: { label: "Khu vườn", background: "radial-gradient(80% 90% at 0% 10%,#cdf3dc 0%,transparent 60%),radial-gradient(60% 80% at 100% 0%,#f4f1b8 0%,transparent 62%),#f8fdf7" },
-  ocean: { label: "Đại dương", background: "radial-gradient(80% 90% at 0% 0%,#cfe8ff 0%,transparent 60%),radial-gradient(60% 80% at 100% 10%,#d5f5f2 0%,transparent 62%),#f6fbff" },
-  night: { label: "Đêm sao", background: "radial-gradient(80% 90% at 0% 0%,#d9d2ff 0%,transparent 60%),radial-gradient(60% 80% at 100% 10%,#c9d8ff 0%,transparent 62%),#f7f6ff" },
+  aurora: { label: "Cực quang", background: "#f2edfa" },
+  sunrise: { label: "Bình minh", background: "#fff0e8" },
+  garden: { label: "Khu vườn", background: "#eaf7ee" },
+  ocean: { label: "Đại dương", background: "#ebf4ff" },
+  night: { label: "Đêm sao", background: "#ecebfa" },
 };
 /** Emoji choices for avatars (no text, so nothing personal leaks through them). */
 export const AVATAR_EMOJIS = ["👶", "🧒", "👧", "👦", "👩", "👨", "👵", "👴", "🐻", "🐰", "🦊", "🐼", "🐯", "🐥", "🦄", "🐳", "🌻", "⭐", "🌈", "🍀"] as const;
